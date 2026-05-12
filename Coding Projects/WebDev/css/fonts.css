@@ -1,0 +1,14 @@
+body{
+    background-color: black;
+}
+h1{
+    color:white;
+    font-family: "press Start 2P", "consolas", "sans-serif";
+}
+p{
+    color:greenyellow;
+    font-family: "consolas";
+    font-style: italic;
+    font-weight: bold;
+    text-decoration: cyan underline;
+}

@@ -1,0 +1,91 @@
+<!--    
+The Project that I made is a simple jokes generator. I used the JokeAPI
+to get the jokes. The user can generate a joke by clicking the button.
+The user can also filter the jokes by category. They can also blacklist
+certain joke themes. 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prelims</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h5>Jokes Generator</h5>
+        <div class="container"> <!--Contains the joke and button-->
+            <div class="output"> <!--Contains the joke-->
+                <h2>
+                    <!--Joke goes here-->
+                </h2>
+            </div>
+            <div class="clickything"><!--Contains the button-->
+                <button class="btn" id="btn">Generate</button>
+            </div>
+        </div>
+        <!--Filter Buttons-->
+        <div class="filters">
+            <div class="categories">
+                <h3>Categories</h3>
+                <div class="category">
+                    <input type="checkbox" id="Programming" name="Programming" value="Programming">
+                    <label for="Programming">Programming</label>
+                </div>
+                <div class="category">
+                    <input type="checkbox" id="Miscellaneous" name="Miscellaneous" value="Miscellaneous">
+                    <label for="Miscellaneous">Miscellaneous</label>
+                </div>
+                <div class="category">
+                    <input type="checkbox" id="Dark" name="Dark" value="Dark">
+                    <label for="Dark">Dark</label>
+                </div>
+                <div class="category">
+                    <input type="checkbox" id="Pun" name="Pun" value="Pun">
+                    <label for="Pun">Pun</label>
+                </div>
+                <div class="category">
+                    <input type="checkbox" id="Spooky" name="Spooky" value="Spooky">
+                    <label for="Spooky">Spooky</label>
+                </div>
+                <div class="category">
+                    <input type="checkbox" id="Christmas" name="Christmas" value="Christmas">
+                    <label for="Christmas">Christmas</label>
+                </div>
+            </div>
+            <div class="blacklist">
+                <h3>Blacklist</h3>
+                <div class="params">
+                    <input type="checkbox" id="nsfw" name="nsfw" value="nsfw">
+                    <label for="nsfw">nsfw</label>
+                </div>
+                <div class="params">
+                    <input type="checkbox" id="religious" name="religious" value="religious">
+                    <label for="religious">religious</label>
+                </div>
+                <div class="params">
+                    <input type="checkbox" id="political" name="political" value="political">
+                    <label for="political">political</label>
+                </div>
+                <div class="params">
+                    <input type="checkbox" id="racist" name="racist" value="racist">
+                    <label for="racist">racist</label>
+                </div>
+                <div class="params">
+                    <input type="checkbox" id="sexist" name="sexist" value="sexist">
+                    <label for="sexist">sexist</label>
+                </div>
+                <div class="params">
+                    <input type="checkbox" id="explicit" name="explicit" value="explicit">
+                    <label for="explicit">explicit</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+<script src="script.js"></script>
+</body>
+</html>

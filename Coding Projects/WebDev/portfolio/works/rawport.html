@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="portstyle.css">
+</head> 
+
+<header class="header">
+    <a href="#" class="logo">Silvestre</a>
+
+    <nav class="navbar">
+        <a onclick="nav(1)">Home</a>
+        <a onclick="nav(2)">About</a>
+        <a onclick="nav(3)">Works</a>
+        <a onclick="nav(4)">Contact</a>
+    </nav>
+</header>
+
+<body>
+    
+<section class="homsec">
+    <div id="home" class="wrapper">
+        <div class="info">
+            <h1 id="name">Andre Miguel M. Silvestre</h1>
+            <h3 id="short_info">2nd Year Bachelor of Science in Computer Science</h3>
+        </div>
+        
+        <div class="pic">
+            <img id="me" src="port.jpg">
+        </div>
+</div>
+</section>
+<section class="aboutsec">
+<div id="about" class="aboutwrapper">
+    <div class="aboutinfo">
+        <h1 id="who">Who am I?</h1>
+    </div>
+    <div class="infobox">
+        <p>
+            Hello! I am Andre Silvestre, a 2nd year BS CompSci student from Ateneo de Naga University. <br>
+            <br>
+            Before I became a CS student, I was once a Electronics and Communications Engineering student. <br> 
+            Over the years, my interest in coding grew. I was curious and decided to learn by myself.<br>
+            <br>
+            It is on summer this year 2023 that I decided to shift to CS. <br>
+            Now, I am a passionate learner in the programming world! <br>
+        </p>
+    </div>
+    <div class="gallerybox">
+        <div class="gallery-wrapper">
+            <div class="images">
+                <img id="img1" src="img1.jpg" alt="best boys">
+                <img id="img2" src="img2.jpg" alt="the boys">
+                <img id="img3" src="img3.jpg" alt="classmates">
+            </div>
+            <div class="img-nav">
+                <a href="#img1"></a>
+                <a href="#img2"></a>
+                <a href="#img3"></a>
+            </div>
+        </div>
+        
+    </div>
+</div>
+</section>
+<section class="servicesec">
+    
+<div id="services" class="servwrapper">
+    <h1>Here are some of the works I have created!</h1>
+    <div class="links">
+        <a href="http://localhost:3000/calc">Calculator App</a>
+        <a href="http://localhost:3000/notes">Notes App</a>
+    </div>
+</div>
+</section>
+<section class="contactsec">
+<div id="contact" class="contwrapper">
+    <div class="contbox">
+        <div class="title">
+            <h1>Want to send a message?</h1>
+        </div>
+        <div class="shortitle">
+            <h4>Send a message here!</h4>
+        </div>
+        <div class="forms">
+            <div class="name2">
+                <label for="name2">Full Name: </label>
+                <input type="text" id="name2" placeholder="Enter your name here">
+            </div>
+            <br>
+            <div class="email">
+                <label for="email">Email: </label>
+                <input type="email" id="name2" placeholder="Enter your email here">
+            </div>
+            <br>
+            <div class="message">
+                <label for="message">Message: </label>
+                <textarea name="messagearea" id="message" cols="100" rows="10" placeholder="Enter your message here"></textarea>
+                <br>
+            </div>
+        </div>
+        <div>
+            <button onclick="sendtome()" id="button">Send</button>
+        </div>
+    </div>
+</div>
+</section>    
+
+<script src="portscript.js"></script>
+</body>
+</html>

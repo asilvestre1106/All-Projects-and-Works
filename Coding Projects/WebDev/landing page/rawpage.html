@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website-kyun</title>
+    <link rel="stylesheet" href="pagestyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="holy-gate.png">
+</head>
+<header id="header">
+    <div class="title">
+        <h1><span lang="jp">磯 の アワビ</span></h1>
+            <h6><i>iso no awabi</i></h6>
+            <h5>"Unrequited Love"</h4>
+    </div>
+    <div class="audio_controls"> 
+        <a onclick="controls()">Play/Pause audio</a> <br>
+        <a onclick="restart()">Reset audio</a> <br>
+    </div>
+</header>
+<body>
+    <div id="mainform" class="main">
+        <div id="login_form" class="maincontent">
+            <h1 class="login">Login</h1>
+            <div class="inputs">
+                <input type="text" id="username" placeholder="Username/Email">
+                <br>
+                <br>
+                <input type="password" id="password" placeholder="Password">
+                <br>
+                <button onclick="authenticate()" id="button">Login</button>
+                <br>
+                <div class="register">
+                    <p>Not yet registered?<a onclick="signup(1)"> Sign Up</a></p>  
+                </div>     
+            </div> 
+        </div>
+        <div id="register_form" class="subcontent">
+            <h1 class="regis">Register</h1>
+                <div class="inputs">
+                    <input type="text" id="username1" placeholder="Name">
+                    <input type="email" id="email1" placeholder="Email">
+                    <input type="password" id="password1" size="13" placeholder="Password">
+                    <input type="password" id="password1" size="13" placeholder="Confirm Password">
+                    <button id="button">Register</button>
+                    <div class="register">
+                        <p>Already registered?<a onclick="signup(2)"> Sign In</a></p> 
+                    </div>     
+                </div>
+        </div>
+    </div>
+    <div id="homepage">
+        <div class="content">
+            <h1>It's your time to confess!
+                <a class="homecontrols" onclick="controls()"> Play/Pause</a>
+                <a class="homecontrols" onclick="restart()"> Reset</a>
+                <a id="return" onclick="goback()">Return to login</a>
+            </h1>
+            <div class="left">
+                <img src="confess.gif" alt="">
+            </div>
+            <div>
+                <h2>Write your confession here...</h1>
+            </div>
+            <div>
+                <textarea name="confessionarea" id="confess" cols="50" rows="10"></textarea>
+            </div>
+            <div>
+                <button onclick="sendtocrush()" id="button">Send</button>
+            </div>
+        </div>
+    </div>
+    <audio id="jp" src="Tama-Coffee&Cigarettes.mp3" autoplay></audio>
+    <script src="pagescript.js"></script>
+</body>
+</html>

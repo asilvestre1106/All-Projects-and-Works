@@ -1,0 +1,61 @@
+FUNCTION main(input):
+  # input can be:
+  #   - case_name (loads cases/<case_name>.json)
+  #   - ocr_json_path (loads that JSON)
+  #   - image_path (runs mocked OCR)
+
+  IF input is case_name:
+    ocr_dict = READ_JSON("cases/" + case_name + ".json")
+  ELSE IF input is ocr_json_path:
+    ocr_dict = READ_JSON(ocr_json_path)
+  ELSE IF input is image_path:
+    ocr_dict = MOCK_OCR(image_path)
+
+  doc = EXTRACT_AND_NORMALIZE(ocr_dict)
+  report = VALIDATE_SEMANTICS(doc, min_age_at_issue, today=NOW_DATE())
+  PRINT_JSON(report)
+
+
+FUNCTION EXTRACT_AND_NORMALIZE(ocr_dict):
+  REQUIRE keys: full_name, date_of_birth, issue_date, expiration_date, document_type
+
+  doc.full_name = TRIM_STRING(ocr_dict.full_name)
+  doc.document_type = TRIM_STRING(ocr_dict.document_type)
+
+  doc.date_of_birth = PARSE_DATE_YYYY_MM_DD(ocr_dict.date_of_birth)
+  doc.issue_date = PARSE_DATE_YYYY_MM_DD(ocr_dict.issue_date)
+  doc.expiration_date = PARSE_DATE_YYYY_MM_DD(ocr_dict.expiration_date)
+
+  RETURN doc
+
+
+FUNCTION VALIDATE_SEMANTICS(doc, min_age_at_issue, today):
+  violations = []
+
+  RULE 1: issue_date must be after date_of_birth
+    IF doc.issue_date <= doc.date_of_birth:
+      violations.ADD("Issue Date must be after Date of Birth")
+
+  RULE 2: age at issue must be >= min_age_at_issue
+    age = YEARS_BETWEEN(doc.date_of_birth, doc.issue_date)
+    IF age < min_age_at_issue:
+      violations.ADD("Age at Issue Date must be >= min_age_at_issue")
+
+  RULE 3: expiration_date must be after issue_date
+    IF doc.expiration_date <= doc.issue_date:
+      violations.ADD("Expiration Date must be after Issue Date")
+
+  RULE 4: dates cannot be in the future (relative to today)
+    FOR each (field, value) in [dob, issue_date]:
+      IF value > today:
+        violations.ADD(field + " cannot be in the future")
+
+  RULE 5: ID Status Check (Optional)
+    IF doc.expiration_date < today:
+        warnings.ADD("Document is Expired")
+
+  RETURN {
+    is_valid: (violations is empty),
+    document: doc (stringify dates),
+    violations: violations (with explanations/evidence)
+  }

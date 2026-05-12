@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('background.png') no-repeat center center/cover;
+}
+
+h5{
+    color: white;
+    text-align: center;
+    margin: 1rem;
+    text-shadow: 3px 3px 3px black;
+    font-size: 3rem;
+}
+
+.container{
+    size: auto;
+    background: transparent;
+    backdrop-filter: blur(5px);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 5px black;
+}
+
+.container h2{
+    font-size: 2rem;
+    margin: 1rem;
+    text-shadow: 3px 3px 3px black;
+}
+
+.btn{
+    background-color: #c9720f;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin: 0.5rem;
+    display: flex;
+    box-shadow: 3px 3px 5px black;
+}
+
+.btn:hover{
+    background-color: #ff8800;
+    color: rgb(255, 255, 255);
+}
+
+.btn:active{
+    background-color: #c9720f;
+    color: rgb(255, 255, 255);
+}
+
+.filters{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 1rem;
+    text-shadow: 5px 5px 5px black;
+    color: white;
+}
+
+.categories, .blacklist{
+    display: flex;
+    gap: 1rem;
+}
+
+
+

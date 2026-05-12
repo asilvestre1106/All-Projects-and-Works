@@ -1,0 +1,66 @@
+# MAIN EXECUTION FLOW
+# -------------------
+FUNCTION main(input):
+  # 1. Load Data (Abstracted to handle Image, JSON, or Case ID)
+  ocr_data = GET_OCR_DATA(input) 
+
+  # 2. Normalize (Clean strings and parse dates into objects)
+  doc = NORMALIZE(ocr_data)
+
+  # 3. Validate (Run the core logic engine)
+  #    Constraint: Driver's Licenses require age 18+ at time of issue
+  report = VALIDATE_SEMANTICS(doc, min_age_at_issue=18, today=NOW())
+  
+  PRINT_JSON(report)
+
+# HELPER: DATA NORMALIZATION
+# --------------------------
+FUNCTION NORMALIZE(raw):
+  # Convert raw OCR text into structured, comparable data types
+  RETURN {
+    full_name:       TRIM(raw.full_name),
+    doc_type:        TRIM(raw.document_type),
+    date_of_birth:   PARSE_DATE(raw.date_of_birth),   # Format: YYYY-MM-DD
+    issue_date:      PARSE_DATE(raw.issue_date),
+    expiration_date: PARSE_DATE(raw.expiration_date)
+  }
+
+# CORE ALGORITHM: SEMANTIC VALIDATION ENGINE
+# ------------------------------------------
+FUNCTION VALIDATE_SEMANTICS(doc, min_age_at_issue, today):
+  violations = []
+  warnings = []
+
+  # RULE 1: Time Travel Check
+  # Issue Date cannot be before Date of Birth
+  IF doc.issue_date <= doc.date_of_birth:
+    violations.ADD("CRITICAL: Issue Date predates Date of Birth")
+
+  # RULE 2: Minimum Age Compliance (Synthetic Fraud Indicator)
+  # Example: A 10-year-old cannot legally be issued a Driver's License
+  age_at_issue = YEARS_BETWEEN(doc.date_of_birth, doc.issue_date)
+  IF age_at_issue < min_age_at_issue:
+    violations.ADD("CRITICAL: Age at Issue (" + age_at_issue + ") is below minimum (" + min_age_at_issue + ")")
+
+  # RULE 3: Validity Period Logic
+  # Expiration Date must be strictly after Issue Date
+  IF doc.expiration_date <= doc.issue_date:
+    violations.ADD("LOGIC ERROR: Expiration Date is before or equal to Issue Date")
+
+  # RULE 4: Impossible Future Dates (The "Terminator" Rule)
+  # A person cannot be born in the future, nor can an ID be issued in the future
+  FOR each (field, value) in [doc.date_of_birth, doc.issue_date]:
+    IF value > today:
+      violations.ADD("IMPOSSIBLE DATA: " + field + " is in the future")
+
+  # RULE 5: Status Check (Not necessarily fraud, but invalid for intake)
+  IF doc.expiration_date < today:
+    warnings.ADD("STATUS: Document is Expired")
+
+  # RETURN FINAL REPORT
+  RETURN {
+    status: (violations is empty) ? "PASS" : "FAIL",
+    document_parsed: doc,
+    fraud_flags: violations,
+    warnings: warnings
+  }
